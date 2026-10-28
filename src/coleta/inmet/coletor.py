@@ -217,7 +217,7 @@ def executar_coleta(
 
     try:
         entrada_diaria_path = SAIDA_DIARIA if any(SAIDA_DIARIA.glob("*.parquet")) else SAIDA_RAW_DIARIA
-        diario_completo = pd.read_parquet(entrada_diaria_path)
+        diario_completo = agrega_dia.ler_diario(entrada_diaria_path)
         log.info(f"  Lidas {len(diario_completo):,} linhas diárias para agregação mensal.")
 
         df_mensal = agrega_mes.agregar(diario_completo)

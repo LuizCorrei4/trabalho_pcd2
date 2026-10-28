@@ -97,6 +97,18 @@ AGREGACOES_MEDIA = {
 }
 
 
+def ler_diario(pasta: Path = SAIDA) -> pd.DataFrame:
+    """Lê todos os arquivos anuais de `pasta` num DataFrame só.
+
+    Arquivo por arquivo, e não `pd.read_parquet(pasta)`: ler a pasta inteira
+    depende do módulo `pyarrow.dataset`, que em alguns Windows é barrado pela
+    política de Controle de Aplicativo — e aí a etapa mensal falha depois de o
+    diário inteiro já ter sido gerado.
+    """
+    arquivos = sorted(pasta.glob("*.parquet"))
+    return pd.concat([pd.read_parquet(arquivo) for arquivo in arquivos], ignore_index=True)
+
+
 def _ler_horario(dados: bytes) -> tuple[pd.DataFrame, dict[str, str]]:
     """Lê um CSV de estação-ano de dentro do ZIP e devolve o horário canônico."""
     meta = parsear_metadados(dados[:4096].decode(ENCODING_CSV, errors="replace").splitlines()[:LINHAS_METADADOS])
@@ -264,6 +276,8 @@ def processar_ano(ano: int, contador: Counter) -> pd.DataFrame:
             diario = _agregar_dia(horario)
             diario.insert(0, "sigla_uf", sigla)
             diario.insert(0, "codigo_estacao", codigo)
+            # Até onde este CSV vai: desempata dias repetidos entre arquivos.
+            diario["_fim_arquivo"] = diario["data"].max()
             diarios.append(diario)
             contador["estacoes"] += 1
 
@@ -271,6 +285,22 @@ def processar_ano(ano: int, contador: Counter) -> pd.DataFrame:
         raise RuntimeError(f"nenhuma estação utilizável em {ano}.zip")
 
     df = pd.concat(diarios, ignore_index=True)
+
+    # O ZIP do ano corrente pode trazer mais de um CSV por estação: o INMET
+    # republica o arquivo a cada mês e nem sempre tira o anterior (o 2026.zip de
+    # outubro traz `..._A_31-08-2026.CSV` e `..._A_30-09-2026.CSV`). Sem este corte
+    # cada dia entra duas vezes e tudo o que é soma ou contagem no mensal dobra
+    # — chuva, dias secos, veranico — sem levantar exceção nenhuma. Fica o dia do
+    # arquivo que vai mais longe, que é a publicação mais recente.
+    repetidos = int(df.duplicated(["codigo_estacao", "data"]).sum())
+    if repetidos:
+        contador["dias_repetidos_descartados"] += repetidos
+        df = (
+            df.sort_values(["codigo_estacao", "data", "_fim_arquivo"], kind="stable")
+            .drop_duplicates(["codigo_estacao", "data"], keep="last")
+            .reset_index(drop=True)
+        )
+
     df["ano"] = df["data"].dt.year
     df["mes"] = df["data"].dt.month
     df = _aplicar_faixas(df, contador)

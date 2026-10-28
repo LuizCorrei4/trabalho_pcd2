@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 
 from ... import config
-from .agrega_dia import SAIDA as ENTRADA_DIARIA
+from .agrega_dia import SAIDA as ENTRADA_DIARIA, ler_diario
 
 SAIDA = config.DATA_INTERIM / "clima_estacao_mes.parquet"
 
@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     config.garantir_pastas()
     print("T-014 — INMET: agregação dia -> mês")
 
-    diario = pd.read_parquet(ENTRADA_DIARIA)
+    diario = ler_diario(ENTRADA_DIARIA)
     print(f"  lidas {len(diario):,} linhas estação×dia de {len(list(ENTRADA_DIARIA.glob('*.parquet')))} arquivos anuais")
 
     mensal = agregar(diario)

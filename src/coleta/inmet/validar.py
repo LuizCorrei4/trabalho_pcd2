@@ -24,7 +24,7 @@ from . import (
     FAIXA_VENTO_MS,
     SENTINELA_AUSENTE,
 )
-from .agrega_dia import SAIDA as SAIDA_DIARIA
+from .agrega_dia import SAIDA as SAIDA_DIARIA, ler_diario
 from .catalogo import MINIMO_ESTACOES, SAIDA as SAIDA_CATALOGO
 
 # O T-014 exige cobertura temporal de ao menos 90% dos dias do período com pelo
@@ -293,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     catalogo = pd.read_csv(SAIDA_CATALOGO)
-    diario = pd.read_parquet(SAIDA_DIARIA)
+    diario = ler_diario(SAIDA_DIARIA)
     print(f"T-014 — validando {SAIDA_DIARIA.relative_to(config.RAIZ)} ({len(diario)} linhas)")
 
     falhas = validar(catalogo, diario)
