@@ -59,6 +59,7 @@ O código foi desenhado para garantir rastreabilidade, evitar perda silenciosa d
     - **Agregação por UF: mediana** entre estações (somar não tem sentido físico; a média é puxada por sensor com defeito). Estação-mês com menos de 70 % dos dias medidos vira vazio (22,8 % das estação-mês).
     - **Ficaram de fora:** direção do vento (é um ângulo) e as máximas/mínimas **absolutas** (a mediana dos recordes de cada estação não descreve nem o extremo nem o típico).
     - A tabela traz `clima_n_estacoes` (quantas estações entraram na mediana).
+    - **Correção de 28/10/2026** (commit `dae808f`): o `2026.zip` passou a trazer dois CSVs por estação (o INMET republica o arquivo todo mês). Sem tratamento, cada dia entrava duas vezes e chuva, dias secos e veranicos dobravam sem erro. `agrega_dia.py` agora mantém só o dia do arquivo mais recente. Ver P-06 em [[Inconsistências e Pendências de Registro]].
 - **Tratamento — ANA:**
     - Não há CSV: usa-se a **API REST que o próprio site usa**, uma requisição por UF. O campo `area` é o **% do território da UF** em seca, e as categorias são **cumulativas** (S2 = "grave ou pior"). A própria ANA já agrega município → UF.
     - Quando um mês é revisado, a API devolve todas as versões juntas (algumas com escala ×100 ou valores de teste, como `123456`). Usa-se a **versão de maior `id`** (vigente) e as divergências (49 UF-meses) são gravadas em `outputs/tabelas/monitor_secas_revisoes_divergentes.csv`. Um mês do Maranhão que viola a regra cumulativa recebe `inconsistente = True`, sem inventar valor.
@@ -80,7 +81,7 @@ O diesel dita o frete agrícola e o GLP é essencial na cesta domiciliar. Eles i
 - **Mantidos:** Diesel, Diesel S10, Gasolina, Etanol e GLP 13 kg, só **preço de venda ao consumidor**.
 - **Descartados:** Diesel S50 (só existe em 2012, 73 linhas), gasolina aditivada (começa em out/2020; correlação ~0,99 com a comum), GNV (falta em 45 % da grade), e o preço de **compra/distribuidora** (a ANP parou de publicar em 2021).
 - **Validação:** o agregado foi comparado com uma segunda extração, mais detalhada (96.049 coletas posto a posto), usada como **testemunha**: 1.149 UF-meses comparados, correlação > 0,99 em todos os produtos, erro típico (mediana do erro absoluto) de **0,61 %**.
-- **Pendência:** é a única fonte **sem script de download** no repositório (o CSV foi extraído à parte).
+- **Pendência (texto corrigido em 09/12/2026):** não há download **da ANP**. Desde 03/09, `obter_combustivel_raw()` restaura o `combustivel.csv` do commit `b764ffb` (27/08) ou o baixa do GitHub do grupo; o CSV é fixo e não se atualiza.
 
 ## 4. Estratégia de tratamento de dados ausentes (NaNs)
 

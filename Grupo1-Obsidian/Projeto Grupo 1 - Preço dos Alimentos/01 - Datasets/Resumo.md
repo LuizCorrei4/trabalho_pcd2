@@ -1,6 +1,6 @@
 # Avaliação detalhada das fontes
 
-> Anexo das seções 3 a 6 de [[Decisões e Justificativas do Projeto]]. Cada fonte traz a avaliação feita antes da coleta e um bloco **📌 Na tabela final** com o que de fato chegou à tabela `fato_alimentos_combustiveis_uf_mes` (2.088 linhas × 108 colunas). Detalhes técnicos da junção em [[Integração das Bases]].
+> Anexo das seções 3 a 6 de [[Decisões e Justificativas do Projeto]]. O que a EDA e a modelagem concluíram sobre cada fonte está em [[Achados da EDA por Notebook]] e [[Resultados da Modelagem]]. Cada fonte traz a avaliação feita antes da coleta e um bloco **📌 Na tabela final** com o que de fato chegou à tabela `fato_alimentos_combustiveis_uf_mes` (2.088 linhas × 108 colunas). Detalhes técnicos da junção em [[Integração das Bases]].
 
 ## 3. Avaliação das fontes
 
@@ -28,7 +28,7 @@
 
 > [!example] 📌 Na tabela final
 > 
-> - **5 colunas** `macro_*`: IPCA cheio, dólar médio, dólar no fim do mês, Selic e IGP-M. _(Conferir no dicionário se `selic_efetiva_am` e `ipca_indice_base`, citadas acima, chegaram à tabela.)_
+> - **5 colunas** `macro_*`: IPCA cheio, dólar médio, dólar no fim do mês, Selic e IGP-M. **Conferido no dicionário (09/12/2026):** as 5 colunas são `macro_ipca_mm`, `macro_dolar_ptax_medio`, `macro_dolar_ptax_fim`, `macro_selic` (meta) e `macro_igpm`; `selic_efetiva_am` e `ipca_indice_base` **não** entraram na tabela final.
 > - **Armadilha da API:** pedindo mais de 10 anos de uma vez, ela responde "OK" mas devolve dados cortados. O coletor pede em blocos de 10 anos e confere o período devolvido.
 > - ⚠️ As colunas são **idênticas em todas as UFs** no mesmo mês: explicam variação **no tempo**, nunca diferença entre estados.
 
@@ -169,7 +169,7 @@
 > 
 > - **11 colunas** `clima_*`, incluindo `clima_n_estacoes` (quantas estações entraram na mediana). Vazios: 0,3% (nenhuma estação passou do corte de 70%).
 > - Índices de extremo calculados **a partir dos dias**: dias sem chuva, maior sequência seca e calor extremo (acima do percentil 90 da própria estação naquele mês do ano).
-> - **Ficaram de fora:** direção do vento e as máximas/mínimas **absolutas** (`temp_max_abs`, `temp_min_abs`). _(Conferir no dicionário se a umidade entrou.)_
+> - **Ficaram de fora:** direção do vento e as máximas/mínimas **absolutas** (`temp_max_abs`, `temp_min_abs`). **Conferido no dicionário (09/12/2026):** a umidade entrou (`clima_umidade_media`).
 > - ⚠️ Em RR, AP e AC a mediana sai de 1 a 3 estações. A ponderação pela produção (T-022) ainda **não foi feita**. Imputação (normal climatológica ou NASA POWER) é pendência.
 
 ---
@@ -200,7 +200,7 @@
 > [!example] 📌 Na tabela final
 > 
 > - **19 colunas** `comb_*` (17 com algum vazio). Preços vazios: ~23% (GLP ~10%); `comb_var_mm_*` ~30%; `comb_var12_*` ~39%.
-> - ⚠️ **Pendência:** é a única fonte **sem script de download** no repositório (o CSV foi extraído à parte).
+> - ⚠️ **Pendência (texto corrigido em 09/12/2026):** não há download **da ANP**. Desde 03/09, `obter_combustivel_raw()` (`src/coleta/combustiveis/coletor.py`) restaura o `combustivel.csv` do commit `b764ffb` (27/08) ou o baixa do GitHub do grupo: o CSV é fixo e não se atualiza. A troca pela série semanal oficial da ANP ficou como próximo passo.
 
 ---
 

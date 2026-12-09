@@ -1,5 +1,5 @@
 
-> Registro de tudo o que **pesquisamos, avaliamos e não usamos** (ou adiamos), com o motivo. Serve para mostrar que as escolhas foram comparadas, não aleatórias. A narrativa completa, em ordem, está em [[Passo a passo das decisões]]; o resumo das fontes em [[Decisões e Justificativas do Projeto]] e [[Resumo]].
+> Registro de tudo o que **pesquisamos, avaliamos e não usamos** (ou adiamos), com o motivo. Serve para mostrar que as escolhas foram comparadas, não aleatórias. A narrativa completa, em ordem, está em [[Passo a passo das decisões]]; o resumo das fontes em [[Decisões e Justificativas do Projeto]] e [[Resumo]]. As seções 5 e 6 (acrescentadas em 09/12/2026) cobrem a análise exploratória e a modelagem.
 
 **Legenda:** ❌ descartada · 🟡 usada com ressalva · ⏸️ adiada · 🔁 trocada após erro
 
@@ -77,6 +77,45 @@
 |Interpolar / forward fill / zero|meses sem coleta|❌|inventaria preço em ~23 % das linhas|Dec. 31|
 |Refazer a junção inteira||❌|acrescentar com um LEFT JOIN mantém as 89 colunas idênticas|Dec. 32|
 |Usar a extração detalhada como fonte|96.049 coletas|❌|cheia de buracos; serve como **testemunha** (erro típico de 0,61 %)|Dec. 33|
+
+## 5. Análise exploratória
+
+Decisões 35 a 41 em [[Plano e Organização da EDA]].
+
+|Alternativa|O que era|Decisão|Motivo|Ref.|
+|---|---|---|---|---|
+|Cada um explora uma fonte livremente|organização da EDA|❌|sem auditoria cruzada; o notebook 09 teria ficado sem conferência|Dec. 35|
+|Correlacionar clima e preço brutos|chuva × alimentos no mesmo mês|❌|é calendário: +0,23 → 0,00 em anomalia|Dec. 36|
+|Tratar cada UF-mês como independente|p-valores do painel|❌|1.216 UF-meses valem ~10 meses independentes; usar n efetivo, FDR e Driscoll-Kraay|Dec. 37|
+|Safra da própria UF contra o preço da UF|pareamento da safra|❌|o RJ não planta arroz; \|ρ\| ≤ 0,05 contra −0,08 a −0,16 com o polo (RS)|Dec. 38|
+|Diesel da UF como driver regional|logística|❌|a variação é 89,6 % nacional; o sobrecusto é efeito fixo da UF|Dec. 39|
+|Diesel S10 junto do comum||❌|r = 0,98 com o diesel comum|Dec. 39|
+|Selic como causa|macro|❌|placebo +0,32 em `t+4`; Granger preço → Selic (p = 0,010): o BC reage à inflação|Dec. 40|
+|Dólar como lag único|macro|❌|o pico mudou de `t−7` (até 2022) para `t−4` (2023-26); usar janela `t−4` a `t−8`|Dec. 40|
+|`ipca_var_alimentacao_relativa` como alvo regional|camada regional|❌|cria artefato com combustíveis; usar alvo − média das UFs no mês|Dec. 40|
+|Índice mensal de veranico da fato|veranico|🟡|zera na virada do mês e perde 31 % dos veranicos > 15 dias; refazer no dado diário (pendente)|nb 11|
+|Declarar a H2 "confirmada"|safras|🔁|correlação em nível vem da tendência (+0,19 e +0,17 em diferenças); rebaixada para descritiva na revisão de 05/11|Dec. 41|
+
+## 6. Modelagem
+
+Decisões 42 a 54 em [[Planos de Modelagem]].
+
+|Alternativa|O que era|Decisão|Motivo|Ref.|
+|---|---|---|---|---|
+|**Plano v1: alvo IPCA geral**|13 componentes somados pelos pesos, ANP semanal, previsão ao vivo de novembro|❌|exigia coleta nova; o ganho viria da gasolina, que é o mesmo preço que o IBGE mede (r = 0,955): não responde "o que move a comida"|Dec. 42|
+|Acumulado em 12 meses como alvo||❌|repetir o último valor dá R² 0,95 sem prever nada|Dec. 42|
+|Prometer horizontes de 2 a 12 meses||❌|R² 0,02 em h = 2; ≤ 0 de h = 3 em diante|Dec. 44|
+|Treinar tudo só desde 2015||❌|AR(1) desde 2007 erra 0,649; desde 2015, 0,676|Dec. 45|
+|K-fold aleatório / `train_test_split` / divisão por UF|validação|❌|o mesmo Random Forest dá R² 0,61 no split aleatório e 0,08 no temporal|Dec. 47|
+|Comparar só com "último mês"|régua|❌|é a régua mais fraca (0,766); usar a melhor de três|Dec. 48|
+|Um modelo só sobre as 108 colunas (~180 defasagens)||❌|blocos declarados antes, com ablação|Dec. 49|
+|HistGradientBoosting|degrau 3|❌|0,682 na validação, contra 0,642 do Random Forest|Dec. 49|
+|Bloco combustível no Brasil|degrau 2|❌|piora o erro em 40 % na validação|Dec. 49|
+|IGP-M e dólar nos itens|modelo por item|❌|não ajudam em nenhum item; o AR(1) + sazonal ficou nos 9 itens|Dec. 49|
+|SHAP|interpretação|🔁|trocado por importância por permutação por família, sem instalar nada|Dec. 52|
+|PySAL para o I de Moran||🔁|implementado em numpy (`validacao.moran`)|Dec. 52|
+|IPCA-15 como preditor||❌|é a mesma pesquisa, com metade da coleta em comum: o nowcast viraria cópia|plano v1|
+|Regravar a tabela fato com as novas variáveis||❌|invalidaria os notebooks 09 a 14; a base de modelagem é um artefato novo|Dec. 54|
 
 ---
 

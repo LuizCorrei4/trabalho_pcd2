@@ -14,6 +14,8 @@
 5. [[#Parte 5 — Documentação do resultado]] (decisão 34)
 6. [[#O que ainda falta]]
 
+**Continua em:** [[Plano e Organização da EDA]] (decisões 35 a 41) e [[Planos de Modelagem]] (decisões 42 a 54).
+
 ```
 PLANEJAR         COLETAR                  PADRONIZAR            JUNTAR                      RESULTADO
 tema             IBGE/SIDRA -> IPCA       mês num formato só    calendário 27 UFs x 138     1 tabela
@@ -220,7 +222,7 @@ A extração da ANP tem 8 produtos e dois preços: o que o posto **paga** à dis
 |Preço de **venda** ao consumidor|✅ manter|é contínuo|
 
 - 💡 **Por que combustível numa tabela sobre comida:** o diesel é o frete de toda a comida que sai da lavoura, o GLP é o custo de cozinhar, e, ao contrário de dólar e Selic, o preço **muda de um estado para outro**.
-- ⚠️ **Pendência:** é a única fonte **sem script de download** no repositório (o CSV foi extraído à parte).
+- ⚠️ **Pendência (texto corrigido em 09/12/2026):** não há download **da ANP**. Desde 03/09, o coletor restaura o `combustivel.csv` do commit `b764ffb` (27/08) ou o baixa do GitHub do grupo; o CSV é fixo e não se atualiza.
 
 ---
 
@@ -384,9 +386,16 @@ Havia uma segunda extração da mesma base, mais detalhada (**96.049 coletas** p
 
 # O que ainda falta
 
-Esta etapa **juntou** os dados; não fez exploração nem limpeza profunda.
+Esta etapa **juntou** os dados; não fez exploração nem limpeza profunda. Situação em 09/12/2026 de cada item que ficou para depois:
 
-1. **Exploração e limpeza profunda** (T-030): distribuições, extremos, sazonalidade, correlações.
-2. **Variáveis defasadas** (T-023): chuva, seca e diesel de 1 a 6 meses antes, calculadas no calendário completo, antes do filtro.
-3. **Clima ponderado pela produção** (T-022): o preço do feijão em SP depende da chuva onde o feijão é plantado.
-4. **Pendências de coleta:** script de download da ANP no repositório; investigar os 33 meses sem coleta; avaliar o NASA POWER para os buracos do INMET; CEPEA/ESALQ.
+| Item deixado para depois | Situação |
+|---|---|
+| **Exploração** (T-030) | ✅ feita nos notebooks 09 a 14: [[Achados da EDA por Notebook]] |
+| **Variáveis defasadas** (T-023) | ✅ feitas dentro da base de modelagem (`src/modelagem/base_alimentacao.py`), com o atraso de publicação de cada fonte; o ticket segue "A fazer" |
+| **Clima ponderado pela produção** (T-022) | ❌ não feito; o notebook 11 mostrou por que importa (o clima da fato é medido a ~230 km da capital) e o vídeo final o lista como próximo passo |
+| **Download oficial da ANP** | ❌ não feito; o CSV continua fixo |
+| **Os 33 meses sem coleta da ANP** | 🟡 investigados no notebook 12 (seção 0.3); combustível usado só de 2021-07 em diante |
+| **NASA POWER para os buracos do INMET** | ❌ não avaliado |
+| **CEPEA/ESALQ** | ❌ não coletado |
+
+A sequência das decisões continua em [[Plano e Organização da EDA]] e [[Planos de Modelagem]].

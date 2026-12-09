@@ -2,13 +2,14 @@
 > **Projeto:** O que realmente move o preço da comida no Brasil?  
 > **Subtítulo:** Anomalias climáticas, custo logístico e macroeconomia na volatilidade regional da cesta básica  
 > **Disciplina:** SSC0957 — Prática em Ciência de Dados II  
-> **Referência técnica:** notebook `08_decisoes_e_resultado_da_juncao.ipynb` (34 decisões, em ordem)
+> **Referência técnica:** notebook `08_decisoes_e_resultado_da_juncao.ipynb` (decisões 1 a 34, dados) · notebooks `09` a `14` (EDA, decisões 35 a 41) · notebooks `15` a `19` (modelagem, decisões 42 a 54)
+> **Última atualização:** 09/12/2026 · índice geral em [[Índice do Projeto]]
 
 Esta nota registra as principais decisões tomadas ao longo do desenvolvimento do projeto e as justificativas para cada uma delas. O objetivo é manter um histórico das escolhas metodológicas, facilitando a compreensão, reprodução e apresentação do projeto.
 
-> [!info] Status atual **Concluído:** planejamento, coleta das 6 fontes, padronização e junção em uma tabela única (`UF × mês`).  
-> **Ainda não feito:** exploração, limpeza profunda, seleção de features e modelagem (seções 9 a 13).  
-> Detalhe das fontes: [[Resumo]]. Detalhe técnico da junção: [[Integração das Bases]].
+> [!info] Status atual (09/12/2026) **Concluído:** planejamento, coleta das 6 fontes, junção em uma tabela única (`UF × mês`), análise exploratória (notebooks 09 a 14), modelagem (notebooks 15 a 19), 3ª apresentação e vídeo final.
+> **Em aberto:** clima ponderado pela produção (T-022), as decisões D-SAF da revisão das safras e as pendências de [[Inconsistências e Pendências de Registro]].
+> Detalhe das fontes: [[Resumo]] · junção: [[Integração das Bases]] · EDA: [[Achados da EDA por Notebook]] · modelagem: [[Resultados da Modelagem]] · cronologia: [[Linha do Tempo do Projeto]].
 
 ---
 
@@ -59,7 +60,18 @@ Antes da análise dos dados, estabelecemos algumas hipóteses que serão investi
 | **H4 — Macroeconomia**     | Variáveis macroeconômicas podem influenciar os preços dos alimentos independentemente de fatores climáticos e produtivos.               | `bcb_var_macroeconomicas`          |
 | **H5 — Efeito regional**   | A magnitude desses efeitos pode variar entre estados ou regiões brasileiras.                                                            | estrutura `UF × mês` da tabela     |
 
-> **Observação:** As hipóteses ainda não foram validadas. Elas serão testadas durante a exploração e modelagem dos dados.
+> **Observação (atualizada em 09/12/2026):** as hipóteses foram testadas na EDA e na modelagem. Os vereditos estão na seção 13: H1 e H3 não se sustentam como fatores de previsão; H4 é apoiada; H2 e H5 têm apoio parcial.
+
+### Correspondência com as hipóteses da Proposta
+
+A Proposta original (`docs/planejamento/Proposta.md`) formulou quatro hipóteses mais específicas, numeradas de outro jeito. Os notebooks 12, 13 e 14 usam a numeração da Proposta; o notebook 19, a 3ª apresentação e o vídeo final usam a desta nota. Ver P-01 em [[Inconsistências e Pendências de Registro]].
+
+| Proposta | Enunciado | Corresponde a | Testada em |
+|---|---|---|---|
+| H1 | em estados distantes dos polos produtores (ex.: AM, AP), o diesel explica > 50 % da variância do preço de alimentos | **H3 Logística** | notebook 12 |
+| H2 | "paradoxo da safra recorde": a soja toma a área do feijão e o preço do feijão sobe | **H2 Produção agrícola** | notebook 13 e [[Revisão Crítica das Safras]] |
+| H3 | histerese: a alta após uma seca é rápida (~2 meses) e a queda é lenta (~6+ meses) | H1 Clima (e assimetria em geral) | notebooks 12 e 14 |
+| H4 | em anos de El Niño, a correlação tomate × chuva no Sudeste inverte de sinal | H1 Clima | não testada (sem índice ENSO na fato) |
 
 ---
 
@@ -176,13 +188,13 @@ Resumo das decisões (detalhe e justificativas em [[Integração das Bases]]):
 
 ---
 
-# Decisões metodológicas futuras
+# Decisões das etapas de exploração e modelagem
 
-As próximas decisões deverão ser registradas nesta nota conforme forem tomadas.
+As decisões numeradas continuam em [[Plano e Organização da EDA]] (35 a 41) e em [[Planos de Modelagem]] (42 a 54). Esta parte resume o que ficou decidido e o que se encontrou.
 
 ## 9. Seleção de features
 
-**Já registrado:** a tabela final tem 108 colunas, distribuídas assim:
+**Na tabela fato** (108 colunas, por família):
 
 |Família|Colunas|Fonte|
 |---|---|---|
@@ -194,36 +206,58 @@ As próximas decisões deverão ser registradas nesta nota conforme forem tomada
 |`macro_*`|5|BCB|
 |`comb_*`|19|ANP|
 
-Para cada variável incluída no modelo, registrar:
+**O que a modelagem fez com cada família** (contrato da decisão 46 e blocos da decisão 49):
 
-- Qual fenômeno ela representa?
-- Qual é a hipótese relacionada?
-- Por que ela pode explicar o preço dos alimentos?
-- Qual é a fonte?
-- Existe correlação com outras variáveis?
-- Existem problemas de multicolinearidade?
-- Existem valores faltantes?
-- Por que ela foi mantida ou removida?
+|Família|Entrou como|Ficou de fora|Por quê|
+|---|---|---|---|
+|`ipca_var_*`|só defasada (memória de 1 mês)|em `t`|os itens do mês **são** o alvo (R² 0,82 por construção)|
+|`ipca_var_alimentacao_acum12`, `_relativa`|—|sempre|contêm o alvo; relativa + IPCA cheio reconstroem o alvo (R² 1,00)|
+|`ipca_peso_*`|para agregar UFs e itens|soma entre níveis|hierarquia de 3 níveis|
+|`macro_*`|IGP-M em `t` e `t−1`; dólar como média de `t−4` a `t−8`|Selic; dólar em nível; `macro_ipca_mm` em `t`|Selic tem causalidade invertida (Granger preço → Selic, p = 0,010); o dólar age com atraso de 4 a 8 meses (nb 14)|
+|`clima_*`|**anomalia** (normal estimada só no treino), defasada: chuva, calor extremo `t−1`, veranico `t−2`|valor bruto|o bruto é calendário: +0,23 → 0,00 em anomalia (nb 11)|
+|`safra_revisao_pct_*`|revisão **nacional** (27 UFs, com MT) de milho, soja, feijão e arroz; revisão do RS para o arroz|revisão da própria UF|safra local × preço local ≈ 0; o polo produtor é que chega às capitais (nb 13). ⚠️ janeiro virou 0 na modelagem (P-03)|
+|`safra_producao_t_*`|—|sempre|é a estimativa do ano inteiro, não fluxo|
+|`comb_*`|variação do diesel e do GLP, como fator nacional, de 2021-08 em diante|preço em R$, `var12`, S10, sobrecusto|variação 90 % nacional; sobrecusto é efeito fixo da UF; S10 r = 0,98 com o comum (nb 12)|
+|`seca_*`|severidade e área em seca grave, por UF, de 2020 em diante|`NaN → 0`|cobertura ≥ 90 % só a partir de 2020|
+|identificação|mês do ano|`ano` numérico|a árvore decora o período|
 
-> [!warning] Atenção na seleção Os pesos `ipca_peso_*` estão em três níveis que se encaixam (ex.: frango inteiro dentro de aves e ovos, dentro de alimentação). **Não somar** essas colunas. As colunas `macro_*` são idênticas em todas as UFs no mesmo mês: explicam variação **no tempo**, nunca diferença **entre estados**.
+> [!warning] Atenção na seleção Os pesos `ipca_peso_*` estão em três níveis que se encaixam (ex.: frango inteiro dentro de aves e ovos, dentro de alimentação). **Não somar** essas colunas. As colunas `macro_*` são idênticas em todas as UFs no mesmo mês: explicam variação **no tempo**, nunca diferença **entre estados**. O mesmo vale para a safra nacional: num painel com efeito fixo de ano-mês, ela é absorvida.
 
 ---
 
 ## 10. Métricas
 
-Registrar posteriormente:
+**Na EDA** (o que mede associação):
 
-- quais métricas serão utilizadas;
-- por que foram escolhidas;
-- o que cada métrica representa;
-- quais métricas serão utilizadas para avaliar os modelos;
-- quais métricas serão utilizadas para analisar volatilidade.
+|Métrica|O que mede|Onde|
+|---|---|---|
+|Variância explicada pelo mês: 1 − Σ(x − média do mês)² ÷ Σ(x − média geral)²|quanto da série é comum a todas as UFs|09, 10, 12|
+|ρ de Spearman|associação sem supor linearidade, resistente a extremos|09, 13|
+|Choque: \|z\| ≥ 2 contra a própria UF|meses atípicos sem confundir com UF mais cara|09, 10|
+|CCF (driver em `t−k` × alvo em `t`) com placebo (`k` negativo)|o atraso da transmissão|11, 14|
+|n efetivo (Bartlett), FDR (Benjamini-Hochberg), Driscoll-Kraay|quanta informação independente existe; muitos testes; dependência entre UFs e no tempo|14|
+|Bootstrap em blocos de 6 meses, com os mesmos meses para todas as UFs|intervalo que respeita a autocorrelação|12, 14|
+
+**Na modelagem** (o que mede previsão; ver [[Planos de Modelagem]]):
+
+|Critério|Métrica|
+|---|---|
+|Erro|RMSE (principal), MAE, viés, R² contra a média sazonal|
+|Ganho real|Diebold-Mariano com erro-padrão de Newey-West; IC 90 % por bootstrap em blocos de 6 meses (2.000 sorteios)|
+|Direção|% de acerto de aceleração/desaceleração|
+|Extremos|viés e erro nos 10 % de meses mais altos e mais baixos|
+|Incerteza|cobertura e largura do intervalo de 80 %|
+|Espaço|RMSE por UF e região; I de Moran dos resíduos|
+|Regime|casos especiais, um a um|
+|Importância|ablação (RMSE sem o bloco − RMSE com o bloco) e permutação por família|
+
+**Por que o RMSE contra uma régua:** o R² comum premia seguir o calendário; comparar com a média sazonal e com o AR(1) diz quanto o modelo acrescenta ao que qualquer um já saberia.
 
 ---
 
 ## 11. Tratamento dos dados
 
-**Já decidido na etapa de junção** (a limpeza profunda ainda não foi feita):
+**Decidido na etapa de junção:**
 
 |Tema|Decisão|
 |---|---|
@@ -234,25 +268,43 @@ Registrar posteriormente:
 |Periodicidade|tudo reduzido a `UF × mês`; macro por _broadcast_ nacional|
 |Transformações|acumulado de 12 meses por **composição**; variações de combustível calculadas só **após** completar a grade de meses|
 
-A documentar ainda:
+**Acrescentado na EDA e na modelagem:**
 
-- identificação de outliers e anomalias (exploração);
-- normalização/padronização;
-- transformações adicionais (defasagens, anomalias climáticas);
-- tratamento dos buracos do INMET (2021–2022 e Roraima).
+|Tema|Decisão|Origem|
+|---|---|---|
+|Calendário|clima em **anomalia** (valor − média daquele mês do ano na UF); na modelagem, a normal é estimada **só no treino**|nb 11, decisão 36|
+|Camadas do alvo|sazonal = média do mês do ano; nacional = média das UFs no mês − sazonal; regional = UF − média das UFs no mês|nb 14, decisão 37|
+|Defasagens|calculadas dentro de `src/modelagem/` com o atraso de publicação de cada fonte (contrato de informação); o T-023 não foi feito como ticket separado|decisão 46|
+|Safra nacional|soma da produção das 27 UFs antes de calcular a revisão (não média das taxas estaduais)|nb 13, decisão 38|
+|Seca nacional|só vale com ≥ 80 % das 16 UFs monitoradas|`base_alimentacao.py`|
+|Itens no Brasil|item agregado pelo peso do item em cada UF|nb 15|
+|INMET|dias repetidos entre CSVs do mesmo ZIP descartados, mantendo o arquivo mais recente (correção de 28/10)|nb 11, P-06|
+
+> [!warning] Exceções ainda não conciliadas
+> A revisão de safra de janeiro virou 0 e os infinitos viraram ±50 na base de modelagem (P-03). A auditoria de novembro encontrou 6 revisões infinitas e 114 fora de ±50 % antes do corte (ver [[Revisão Crítica das Safras]]).
+
+**Ainda não feito:** clima ponderado pela produção (T-022); tratamento dos buracos do INMET (2021-2022 e Roraima) por imputação ou NASA POWER; veranico refeito no dado diário sem corte na virada do mês.
 
 ---
 
 ## 12. Modelagem
 
-Registrar:
+Resumo; detalhes em [[Planos de Modelagem]] e [[Resultados da Modelagem]].
 
-- modelos testados;
-- modelos descartados;
-- hiperparâmetros;
-- estratégia de validação;
-- divisão temporal dos dados;
-- critérios de comparação.
+|Tema|Decisão|
+|---|---|
+|Alvo|variação mensal de Alimentação e bebidas (Brasil, 16 UFs e itens); o plano v1, com o IPCA geral, foi substituído|
+|Horizonte|h = 1 e fim do mês (nowcast); h ≥ 2 não prometido (R² 0,02)|
+|História|alvo desde 2006-07 (240 meses), dos blocos brutos do SIDRA; treino desde 2007-07|
+|Validação|origem móvel; validação 2019-01 a 2023-12 (60 meses), teste 2024-01 a 2026-06 (30), conferência lacrada 2026-07 e 2026-08|
+|Descartado|K-fold aleatório, `train_test_split`, divisão por UF: o mesmo Random Forest dá R² 0,61 no split aleatório e 0,08 no temporal|
+|Régua|média sazonal (0,729), último mês (0,766), AR(1) + sazonal (0,649)|
+|Modelos testados|AR(1) + sazonal; Ridge com macro (degrau 1); Ridge + clima/safra/combustível/seca (degrau 2); Random Forest e gradient boosting no painel (degrau 3); combinação (degrau 4); intervalo por quantis (degrau 5)|
+|Modelos descartados|HistGradientBoosting (0,682 na validação, contra 0,642 do Random Forest); bloco combustível no Brasil (piora 40 % na validação); seca no Brasil (sem meses suficientes); IGP-M nos itens|
+|Modelo final|média simples de AR(1) + sazonal, Ridge (AR + macro + clima + safra) e Random Forest|
+|Hiperparâmetros|Ridge com λ escolhido por *leave-one-out* no treino (36 valores entre 10⁻² e 10⁵); 12 dummies de mês quando só há IPCA (desde 2007-07) e 3 harmônicos quando há blocos externos (desde 2015-01); árvores reestimadas a cada 3 meses (tempo de execução)|
+|Interpretação|ablação por bloco e importância por permutação (no lugar do SHAP planejado)|
+|Vazamento|4 testes automáticos em `tests/test_modelagem_sem_vazamento.py` (5 de 5 passam)|
 
 ---
 
@@ -260,51 +312,83 @@ Registrar:
 
 ### Principais descobertas
 
-`A preencher`
+1. **A inflação de alimentos é sobretudo nacional.** O mês explica 73,2 % da variância; a UF, 0,1 % (nb 09). Em camadas: 17,2 % sazonal, 56,0 % ciclo nacional, 26,8 % desvio regional (nb 14).
+2. **Na camada regional, nenhum fator local passa.** 0 de 156 testes passam no FDR; o maior \|r\| é 0,084 (nb 14). Na modelagem, prever uma UF com o número do Brasil empata com o melhor modelo local (0,636 × 0,635).
+3. **Dois drivers externos resistem a todos os controles:** IGP-M no mesmo mês (r = +0,52) e dólar 4 a 8 meses antes (r = +0,35 em `t−7`) (nb 14).
+4. **O que antecipa a comida fora da amostra:** a inércia de um mês (único ganho fora do acaso), o atacado e o câmbio (maior ganho pontual, 12,5 %) e a combinação de modelos (RMSE 0,571 contra 0,649 do AR(1), −12 %) (nb 17 e 19).
+5. **O modelo vê os choques que passam pelo atacado** (pandemia 70 %, deflações de 2017 e 2023 68 % e 59 %) **e não os de oferta** (greve de 2018 1 %, carne em 2019 nada) (nb 18).
+6. **A Lei de Engel amplia o impacto no Norte e Nordeste:** a comida pesa 27,3 % do orçamento no Norte e 21,3 % no Sudeste (nb 10).
+
+### Vereditos das hipóteses
+
+|Hipótese (cofre)|Hipótese da Proposta|EDA|Modelagem|Veredito|
+|---|---|---|---|---|
+|**H1 Clima**|(H3 e H4 da Proposta tocam o clima)|chuva × preço era calendário (+0,23 → 0,00); \|ρ\| < 0,09 em 0 a 12 meses; exceção: hortaliças +0,09 em `t−1`|sem o bloco clima, o erro sobe +0,004 p.p. (IC inclui zero); hortaliças 0,3 %|**não se sustenta como fator de previsão**|
+|**H2 Produção agrícola**|H2: paradoxo da safra recorde|safra local ≈ 0; arroz do RS → capitais −0,08 a −0,16; área de soja +57,9 % e feijão −19,6 % (2014-2025), mas a associação some em primeiras diferenças|revisão de safra +0,001 p.p. na ablação; 10 % da importância no Random Forest|**tendência de área confirmada (descritiva); mecanismo e efeito no preço não demonstrados; sem ganho de previsão** ⚠️ P-02|
+|**H3 Logística**|H1: diesel > 50 % da variância nos estados remotos|R² de 7 % (PE) a 30 % (AC), média 17 %; remotos = Centro-Sul; sem histerese diesel → comida (p = 0,41)|combustível piora o modelo nacional (40 % na validação) e tem importância zero na permutação|**rejeitada**|
+|**H4 Macroeconomia**|—|IGP-M r = +0,52 (mês); dólar r = +0,35 (`t−7`); Selic com causalidade invertida|maior ganho pontual (12,5 %), em todas as regiões; IC 90 % de −0,038 a 0,195; 30 % da importância no Random Forest|**apoiada** (associação robusta na EDA; na previsão, ganho grande mas incerto)|
+|**H5 Efeito regional**|—|73 % do alvo é o mês; nenhum driver local na camada regional|o atacado ajuda mais no Norte (16,0 %) que no Sudeste (7,9 %); a diferença entre UFs no mesmo mês não é previsível|**apoio parcial**|
+|—|H3: histerese (alta rápida, queda lenta)|apoio parcial em outro driver: a resposta ao IGP-M é 2,3× maior na alta; não testada na seca|—|**parcial, fora do clima**|
+|—|H4: El Niño inverte tomate × chuva no Sudeste|o INMET reproduz El Niño/La Niña (Sul com 136 % da chuva em 2023-24), mas a fato não tem índice ENSO|—|**não testada**|
 
 ### Hipóteses confirmadas
 
-`A preencher`
+- **H4 Macroeconomia** (com a ressalva de que o IGP-M inclui preços agrícolas no atacado: é em parte o mesmo fenômeno medido um elo antes na cadeia).
+- **H5 Efeito regional**, em parte: o mesmo choque pesa mais no Norte (Lei de Engel e ganho maior do atacado).
 
 ### Hipóteses não confirmadas
 
-`A preencher`
+- **H1 Clima** e **H3 Logística** (H1 da Proposta), como fatores de previsão do grupo Alimentação.
+- **H2**, na parte que liga a safra ao preço.
 
 ### Resultados inesperados
 
-`A preencher`
+- **O clima medido não é o clima que importa:** a mediana das estações fica a 230 km da capital, e 40 % do milho e 36 % da soja vêm de UFs fora do painel (nb 11).
+- **A rede do INMET caiu à metade em 2021** (392 → 192 estações), justamente no ano da seca do Centro-Sul (nb 11).
+- **O diesel é um preço nacional com um sobrecusto fixo por UF:** o Acre pagava ~R$ 0,82/L a mais, um valor fixo em reais, não um percentual (nb 12).
+- **O lag do dólar encurtou** de 7 meses (até 2022) para 4 (2023-26) (nb 14).
+- **A Selic não é causa:** ela reage ao preço (nb 14).
+- **Oito anos a mais de história valeram mais que todos os blocos de fatores externos juntos** (plano v1 e nb 16).
+- **O mesmo Random Forest vai de R² 0,61 a 0,08** só pela forma de separar treino e teste (nb 16).
 
-### Sinais preliminares da junção (não são conclusões)
+### Sinais preliminares da junção e o que aconteceu com eles
 
-- **O diesel parece antecipar a comida:** a correlação entre a variação anual do diesel e a dos alimentos é 0,42 no mesmo mês e sobe para **0,49 com o diesel adiantado em 4 meses**.
-- **O combustível varia entre estados; o dólar não:** o Acre paga em média ~20 % a mais pelo diesel que a mediana do país; o Paraná, ~5 % a menos.
-- **A tabela reproduz eventos conhecidos:** seca do Ceará em jan/2017, pico de 18,1 % nos alimentos em 12 meses (nov/2020), choque do diesel após a Ucrânia (+62 % em 12 meses em jul/2022).
-
-> [!warning] Correlação não é causa. Esses sinais são pontos de partida para a análise.
+- **"O diesel parece antecipar a comida"** (0,42 no mesmo mês, 0,49 com 4 meses de antecedência, em variação anual): **não resistiu.** Em variação mensal cai para +0,17 e não passa no FDR em nenhum lag; era ciclo compartilhado de 2020-22 (nb 14).
+- **"O combustível varia entre estados; o dólar não":** **confirmado e quantificado.** AC +21,8 % (R$ 1,19/L), PR −3,8 %; mas o sobrecusto é constante e não explica a diferença de inflação entre UFs (nb 12).
+- **"A tabela reproduz eventos conhecidos":** confirmado, e a EDA acrescentou outros (enchentes do RS em maio/2024 → arroz +3,9 % em 13 das 16 UFs; quebra do RS em 2022: soja −54,9 %).
 
 ---
 
 ## 14. Limitações
 
-**Já conhecidas:**
-
 |Limitação|Efeito|O que existe para lidar com ela|
 |---|---|---|
-|IPCA só em 16 UFs (MT fica de fora)|o preço é medido longe de onde a comida é produzida|clima ponderado pela produção (T-022)|
+|IPCA só em 16 UFs (MT fica de fora; o Norte são só AC e PA)|o preço é medido longe de onde a comida é produzida|safra nacional (27 UFs) na modelagem; clima ponderado (T-022) não feito|
 |AC, MA e SE só a partir de 2018-05|painel desbalanceado|a conta está documentada (2.088 linhas)|
-|Seca só cobre o país inteiro a partir de 2023|34 a 38 % de vazios em `seca_*`|`seca_monitorado`; recorte em 2020-01|
-|Buraco do INMET em 2021–2022 e em Roraima|clima incerto na crise hídrica de 2021; a rede de estações cresce (475 em 2014, 638 em 2026)|`clima_n_estacoes`; imputação/NASA POWER pendentes|
-|ANP sem coleta em 33 meses (líquidos) e 15 (GLP)|~23 % de vazios nos preços|`comb_observado_liquidos`, `comb_observado`|
-|Macro igual em todas as UFs|não explica diferenças regionais|`comb_diesel_vs_br_pct` traz a dimensão espacial|
-|Clima por mediana simples (sem ponderar pela produção)|em RR, AP e AC a mediana vem de 1 a 3 estações|T-022|
-
-**A registrar posteriormente:** causalidade, variáveis não observadas e possíveis vieses.
+|Seca só cobre o país inteiro a partir de 2023|34 a 38 % de vazios em `seca_*`|`seca_monitorado`; na modelagem, só de 2020 em diante|
+|Rede do INMET: buraco em 2021-2022 (392 → 192 estações), Roraima, SE 7 meses sem estação|clima incerto justamente na crise hídrica de 2021|`clima_n_estacoes`; imputação/NASA POWER pendentes|
+|Clima medido a ~230 km da capital, por mediana simples|nem o clima de onde se compra, nem o de onde se planta|T-022 (pendente)|
+|ANP sem coleta em 33 meses (líquidos) e 15 (GLP); CSV fixo, sem atualização|combustível só contínuo de 2021-07|`comb_observado_liquidos`, `comb_observado`|
+|Macro e safra nacional iguais em todas as UFs|não explicam diferenças regionais; absorvidas por efeito fixo de ano-mês|análise por camadas (nb 14)|
+|IPCA é variação, não nível de preço|não dá para comparar o preço da comida entre UFs nem testar a H1 da Proposta a fundo|—|
+|Feijão fora dos 17 itens da fato|a H2 da Proposta (preço do feijão) não pôde ser testada|—|
+|90 meses de avaliação, 30 de teste, poucos choques|ganho no teste (5 %) não significativo|IC por bootstrap; conferência lacrada (2 meses)|
+|Choques de oferta repentinos|imprevisíveis com dados mensais (greve de 2018, carne em 2019)|—|
+|Teste não é virgem|a EDA olhou até 2026-06|blocos declarados antes; tentativas contadas|
+|Causalidade|tudo é associação ou ganho de previsão|linguagem "associado a" em todos os notebooks|
+|Dados fora do Git|cada integrante gera a sua tabela; números podem diferir entre coletas|ver P-06|
 
 ---
 
 ## Próximos passos
 
-1. **Exploração e limpeza profunda** (T-030): distribuições, valores extremos, sazonalidade, correlações.
-2. **Variáveis defasadas** (T-023): chuva, seca e diesel de 1 a 6 meses antes, calculadas no calendário completo, **antes** do filtro.
-3. **Clima ponderado pela produção** (T-022).
-4. **Pendências de coleta:** script de download da ANP no repositório; investigar os 33 meses sem coleta; avaliar NASA POWER para os buracos do INMET.
+Lista do vídeo final (parte 4) e das pendências do repositório:
+
+1. **Clima ponderado pela produção** (T-022), agregando anomalias **por estação** e incluindo as UFs sem IPCA.
+2. **Dados de nível de preço e de frete por rota** (o IPCA mede variação).
+3. **Série semanal oficial da ANP**, no lugar do CSV fixo.
+4. **Veranico refeito no dado diário**, sem cortar na virada do mês.
+5. **Modelar por item com o polo produtor certo** (arroz ← RS; soja/milho ← MT).
+6. **Executar ou encerrar as decisões D-SAF-01 a 06** da [[Revisão Crítica das Safras]].
+7. **Corrigir o coletor do IPCA** para nunca reaproveitar um trimestre que ainda não tinha fechado (P-12).
+8. **Atualizar os tickets** (P-05) e resolver as demais pendências de [[Inconsistências e Pendências de Registro]].
