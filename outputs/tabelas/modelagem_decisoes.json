@@ -1,0 +1,47 @@
+{
+  "degrau1_fica": true,
+  "blocos_aprovados_brasil": [
+    "clima",
+    "safra"
+  ],
+  "linear_final": [
+    "ar",
+    "macro",
+    "clima",
+    "safra"
+  ],
+  "arvores_aprovadas": [
+    "Random Forest"
+  ],
+  "membros_combinacao": [
+    "AR(1) + sazonal",
+    "melhor linear",
+    "Random Forest"
+  ],
+  "blocos_aprovados_uf": [
+    "memória (desvio em t−1)",
+    "clima da UF",
+    "seca da UF",
+    "combustível da UF"
+  ],
+  "modelo_final_uf": {
+    "saz_uf": false,
+    "blocos": [
+      "ar",
+      "clima",
+      "seca",
+      "comb"
+    ]
+  },
+  "modelo_item": {
+    "café moído": "AR(1) + sazonal",
+    "arroz": "AR(1) + sazonal",
+    "óleo de soja": "AR(1) + sazonal",
+    "aves e ovos": "AR(1) + sazonal",
+    "frango em pedaços": "AR(1) + sazonal",
+    "farinhas e massas": "AR(1) + sazonal",
+    "hortaliças": "AR(1) + sazonal",
+    "tomate": "AR(1) + sazonal",
+    "batata-inglesa": "AR(1) + sazonal"
+  }
+}
