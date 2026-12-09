@@ -8,7 +8,9 @@
 | **Depende de** | T-010, T-002 |
 | **Bloqueia** | T-024 (e portanto toda a modelagem) |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Fora do escopo final |
+
+> **Atualização de status (09/12/2026):** o alvo trocou do DIEESE para o IPCA do SIDRA, que já vem estruturado; o parser de PDF deixou de ser necessário.
 
 ## Contexto
 **Este é o ticket mais arriscado do projeto.** Ele produz a variável-alvo; sem ele não há modelo. O layout dos PDFs do DIEESE varia entre anos e a tabela "Todas as capitais" nem sempre está na mesma página. Deve começar no dia 1 e ter dedicação exclusiva.

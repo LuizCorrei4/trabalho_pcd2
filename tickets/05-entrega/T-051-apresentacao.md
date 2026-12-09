@@ -7,7 +7,9 @@
 | **Estimativa** | 3h |
 | **Depende de** | T-050 |
 | **Responsável** | grupo todo |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** apresentação final = vídeo final (4 partes); roteiros em `docs/apresentacao/`.
 
 ## Contexto
 A apresentação não é o relatório resumido — é uma narrativa com três atos: *a pergunta*, *o que foi preciso fazer para respondê-la*, *o que se descobriu*. O trabalho de integração de dados, que é o mais custoso do projeto, é invisível se não for mostrado deliberadamente.

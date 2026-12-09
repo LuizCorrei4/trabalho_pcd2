@@ -1,5 +1,8 @@
 # ⭐ Proposta 1 (RECOMENDADA): O que realmente move o preço da comida no Brasil? Anomalias climáticas, custo logístico e macroeconomia na volatilidade regional da cesta básica
 
+> [!NOTE]
+> **Documento da fase de proposta (agosto/2026).** As hipóteses H1 a H4 da Fase 5 abaixo **não guiaram o projeto**. As hipóteses oficiais são **H1 Clima, H2 Produção agrícola, H3 Logística, H4 Macroeconomia e H5 Efeito regional**, registradas no Obsidian desde 20/08/2026 (`Grupo1-Obsidian/.../00 - Visão Geral/Decisões e Justificativas do Projeto.md`, seção 2) e usadas no notebook 19, na 3ª apresentação e no vídeo final. Os notebooks 12 e 13 testaram a H1 e a H2 desta proposta, que correspondem à H3 Logística e a parte da H2 Produção agrícola. Decisão do grupo registrada em 09/12/2026.
+
 ### Motivação
 O brasileiro sente no bolso quando a comida encarece, mas a narrativa pública simplifica: "a culpa é da seca" ou "a culpa é do dólar". A realidade é multifatorial e varia regionalmente. **Esta proposta investiga qual fator — clima na origem, custo de transporte ou pressão macroeconômica — domina a formação de preço em cada região do país, e em que momentos.**
 
@@ -104,6 +107,8 @@ O brasileiro sente no bolso quando a comida encarece, mas a narrativa pública s
 5. Gerar um "Índice de Aderência Narrativa" — percentual das vezes que a justificativa oficial é sustentada pelos dados.
 
 #### Fase 5 — Hipóteses e Relações Não-Óbvias (Semanas 10–13)
+> ⚠️ Hipóteses da fase de proposta, substituídas pelas H1 a H5 do projeto (ver o aviso no início deste documento). Correspondência: H1 → H3 Logística; H2 → H2 Produção agrícola; H3 e H4 → H1 Clima.
+
 1. **H1:** Em estados distantes dos polos produtores (ex: AM, AP), o diesel explica >50% da variância do preço de alimentos, tornando o clima irrelevante localmente.
 2. **H2:** Existe um "efeito paradoxo de safra recorde" — quando a produção nacional bate recorde, o preço do feijão pode subir por realocação de área (produtores migram para soja, reduzindo área de feijão).
 3. **H3:** O lag entre seca e inflação alimentar é assimétrico: a alta de preço é rápida (~2 meses), mas a queda após a normalização do clima é lenta (~6+ meses) — histerese de preço.

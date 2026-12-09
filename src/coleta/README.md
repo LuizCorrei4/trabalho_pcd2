@@ -31,6 +31,11 @@ python -m src.coleta.runner --fonte <nome>   # Ex: ipca, inmet, seca, safra, bcb
 # Força nova coleta descartando checkpoints locais
 python -m src.coleta.runner --fonte ipca --force
 
+# ⚠️ Limitação conhecida (IPCA/SIDRA): o coletor baixa em blocos trimestrais e, sem --force,
+# reaproveita um bloco já salvo mesmo que ele tenha sido baixado incompleto (ex.: 202607-202609
+# baixado em 08/10 só com julho e agosto). Para incluir meses novos de um trimestre em curso,
+# use --force. Registrado como P-12 no Obsidian (09/12/2026).
+
 # Executa com cópia de backup e rollback de segurança
 python -m src.coleta.runner --fonte bcb --backup
 ```

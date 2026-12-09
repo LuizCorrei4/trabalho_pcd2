@@ -8,7 +8,9 @@
 | **Depende de** | T-023, T-024, T-031 |
 | **Bloqueia** | T-042, T-050 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito de outra forma |
+
+> **Atualização de status (09/12/2026):** plano v2 (alvo IPCA Alimentação e bebidas), validação rolling origin, Ridge e Random Forest; notebooks 15 a 19.
 
 ## Contexto
 O modelo principal do trabalho: prever a variação mensal do custo da cesta a partir de clima, safra e macro.

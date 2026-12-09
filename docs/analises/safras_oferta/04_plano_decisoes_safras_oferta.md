@@ -106,11 +106,13 @@ Use o quadro para registrar a execução. Todas as linhas começam como proposta
 
 | Decisão | Status inicial | Responsável | Evidência para encerramento |
 |---|---|---|---|
-| D-SAF-01 — Revisar texto e figuras | Proposta | A definir | Notebook e documentação conciliados |
-| D-SAF-02 — Auditar corte/calendário | Proposta | A definir | Casos e sensibilidade documentados |
-| D-SAF-03 — Oferta nacional/polos | Proposta | A definir | Agregados e disponibilidade auditados |
-| D-SAF-04 — Comparação de transmissão | Proposta | A definir | Resultado temporal com referência e incerteza |
-| D-SAF-05 — H2 por mecanismos | Proposta | A definir | Área, rendimento, oferta e preço tratados separadamente |
-| D-SAF-06 — Fontes/modelos adicionais | Condicionada a D-SAF-01 a 05 | A definir | Lacuna, benefício e custo justificados |
+| D-SAF-01 — Revisar texto e figuras | Feita em 09/12/2026 (só o texto das conclusões, alinhado ao vídeo final; figuras inalteradas) | — | Notebook e documentação conciliados |
+| D-SAF-02 — Auditar corte/calendário | Não feita | — | Casos e sensibilidade documentados |
+| D-SAF-03 — Oferta nacional/polos | Não feita como planejada (a modelagem usou a revisão nacional) | — | Agregados e disponibilidade auditados |
+| D-SAF-04 — Comparação de transmissão | Não feita como planejada (a modelagem testou o bloco safra: +0,001 p.p. na ablação) | — | Resultado temporal com referência e incerteza |
+| D-SAF-05 — H2 por mecanismos | Não feita (trabalho futuro) | — | Área, rendimento, oferta e preço tratados separadamente |
+| D-SAF-06 — Fontes/modelos adicionais | Não feita (trabalho futuro) | — | Lacuna, benefício e custo justificados |
+
+> **Situação em 09/12/2026 (decisão do grupo):** o vídeo final é a fonte oficial e diz "H2 Produção agrícola: confirmada na área; não melhora a previsão". Só a D-SAF-01 foi feita; as demais não entram no vídeo e ficam registradas como não feitas.
 
 Ao concluir uma decisão, acrescentar data, arquivos produzidos, resultados favoráveis e desfavoráveis e limitações. O próximo passo recomendado é D-SAF-01, seguido de D-SAF-02; essas etapas tornam a comunicação e os experimentos seguintes mais confiáveis sem depender de novas coletas.

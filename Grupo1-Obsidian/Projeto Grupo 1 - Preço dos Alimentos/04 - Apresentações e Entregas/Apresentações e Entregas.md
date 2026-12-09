@@ -2,7 +2,7 @@
 > O material de cada apresentação do projeto e onde encontrá-lo. Volta para o [[Índice do Projeto]].
 
 > [!warning] Datas
-> O repositório não registra os dias das apresentações; as datas abaixo são as dos commits do material. A 2ª apresentação (EDA) não tem material no repositório: ela só é citada pelo plano v2 e pelo roteiro da 3ª. Ver P-08 em [[Inconsistências e Pendências de Registro]].
+> O repositório não registra os dias das apresentações; as datas abaixo são as dos commits do material. A 2ª apresentação (EDA) não tem material no repositório: ela só é citada pelo plano v2 e pelo roteiro da 3ª. Por decisão do grupo (P-08, 09/12/2026), datas, feedback e autoria não serão registrados.
 
 ---
 
@@ -79,4 +79,4 @@ Números detalhados em [[Resultados da Modelagem]].
 
 ## Relatório final
 
-O ticket T-050 (relatório final) está "A fazer" e não há relatório em `reports/` (só `link_notion.txt`, que aponta para a página de registros do grupo no Notion). Se o vídeo substitui o relatório, registrar aqui.
+**Não houve relatório escrito: o vídeo final substituiu o relatório** (decisão registrada em 09/12/2026, P-05). O ticket T-050 foi marcado como "🔁 Substituído pelo vídeo final" e o T-051 (apresentação) como feito pelo vídeo. Em `reports/` há só `link_notion.txt`, que aponta para a página de registros do grupo no Notion.

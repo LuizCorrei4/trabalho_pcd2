@@ -8,7 +8,9 @@
 | **Depende de** | T-001 |
 | **Bloqueia** | T-011 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Fora do escopo final |
+
+> **Atualização de status (09/12/2026):** o alvo trocou do DIEESE (cesta básica) para o IPCA do SIDRA; ver "Alternativas Descartadas" no Obsidian.
 
 ## Contexto
 A variável-alvo do projeto (valor da cesta básica por capital/mês) só existe publicamente dentro dos relatórios mensais em PDF do DIEESE. Este ticket só baixa; a extração é o T-011.

@@ -60,12 +60,12 @@ O padrão negativo vem da **tendência**: aparece ao comparar tamanhos de área 
 
 | Código | Decisão proposta | Prioridade | Status registrado |
 |---|---|---|---|
-| D-SAF-01 | revisar texto e figuras do notebook 13 (linguagem, números dinâmicos, janela explícita) | P0 | Proposta |
-| D-SAF-02 | auditar o corte de ±50 % e o calendário (flags de base zero, não finito, corte) | P0 | Proposta |
-| D-SAF-03 | construir a oferta nacional e de polos, a partir das 27 UFs, antes do filtro de alvo | P1 | Proposta (parcialmente feito na modelagem: P-03) |
-| D-SAF-04 | testar a transmissão arroz RS → arroz nas capitais contra uma régua com sazonalidade e a própria história | P1 | Proposta (a modelagem testou o bloco safra; ver [[Resultados da Modelagem]]) |
-| D-SAF-05 | investigar a H2 por mecanismos (área, rendimento, oferta interna, preço do feijão) | P1 | Proposta |
-| D-SAF-06 | avaliar fontes novas (CONAB, CEPEA, fluxos) e modelos adicionais | P2 | Condicionada a 01-05 |
+| D-SAF-01 | revisar texto e figuras do notebook 13 (linguagem, números dinâmicos, janela explícita) | P0 | ✅ Feita em 09/12, só no texto: conclusões do notebook 13 reescritas para coincidir com o vídeo final (números e figuras inalterados) |
+| D-SAF-02 | auditar o corte de ±50 % e o calendário (flags de base zero, não finito, corte) | P0 | ❌ Não feita (fora do vídeo) |
+| D-SAF-03 | construir a oferta nacional e de polos, a partir das 27 UFs, antes do filtro de alvo | P1 | ❌ Não feita como planejada (fora do vídeo); a modelagem usou a revisão nacional, ver P-03 |
+| D-SAF-04 | testar a transmissão arroz RS → arroz nas capitais contra uma régua com sazonalidade e a própria história | P1 | ❌ Não feita como planejada (fora do vídeo); a modelagem testou o bloco safra: +0,001 p.p. |
+| D-SAF-05 | investigar a H2 por mecanismos (área, rendimento, oferta interna, preço do feijão) | P1 | ❌ Não feita (fora do vídeo); fica como trabalho futuro |
+| D-SAF-06 | avaliar fontes novas (CONAB, CEPEA, fluxos) e modelos adicionais | P2 | ❌ Não feita (fora do vídeo); fica como trabalho futuro |
 
-> [!question] Pendência P-02
-> O documento pede que, ao concluir cada decisão, se registrem data, arquivos e resultado. Nenhuma foi marcada como concluída, e o notebook 13 não mudou desde 28/10. É preciso saber se o grupo executou, adiou ou abandonou essas decisões.
+> [!check] Resolução da P-02 (09/12/2026, decisão do grupo)
+> **O vídeo final é a fonte oficial.** Veredito da H2: **confirmada na área; não melhora a previsão**, com a ressalva de que a H2 da Proposta falava do **preço** do feijão, que não foi testado. O texto do notebook 13 foi reescrito para dizer o mesmo (D-SAF-01). As demais decisões não aparecem no vídeo e ficam registradas como **não feitas**; as que valem a pena entram nos próximos passos. `docs/analises/safras_oferta/04_plano_decisoes_safras_oferta.md` recebeu o mesmo status.

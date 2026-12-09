@@ -8,7 +8,7 @@ Porta de entrada do cofre. Cada nota abaixo resume uma etapa e aponta para o arq
 
 > [!info] Estado em 09/12/2026
 > **Concluído:** planejamento, coleta das 6 fontes, junção (tabela fato 2.088 × 108), EDA (notebooks 09 a 14), modelagem (notebooks 15 a 19), roteiro da 3ª apresentação e os PDFs do vídeo final (4 partes).
-> **Em aberto:** as pendências listadas em [[Inconsistências e Pendências de Registro]], o clima ponderado pela produção (T-022) e a atualização dos tickets.
+> **Próximo passo principal:** clima ponderado pela produção (T-022). As inconsistências de registro (P-01 a P-12) e os tickets foram resolvidos em 09/12/2026: [[Inconsistências e Pendências de Registro]].
 
 ---
 
@@ -18,7 +18,7 @@ Porta de entrada do cofre. Cada nota abaixo resume uma etapa e aponta para o arq
 |---|---|---|
 | 00 - Visão Geral | [[Decisões e Justificativas do Projeto]] | as decisões gerais, as hipóteses e seus vereditos, métricas, resultados e limites |
 | | [[Linha do Tempo do Projeto]] | o que foi feito, quando e por quem (a partir do histórico do Git) |
-| | [[Inconsistências e Pendências de Registro]] | divergências entre arquivos e commits que o grupo precisa resolver |
+| | [[Inconsistências e Pendências de Registro]] | divergências entre arquivos e commits e como o grupo resolveu cada uma (todas 🟢 em 09/12) |
 | 01 - Datasets | [[Resumo]] | a avaliação de cada uma das fontes |
 | | [[Passo a Passo das Decisões]] | as decisões 1 a 34, da coleta à tabela fato |
 | | [[Integração das Bases]] | detalhes técnicos da junção UF × mês |
@@ -65,4 +65,4 @@ hipóteses       2.088 linhas x 108 col.    (10 a 14) + revisão       escada de
 | EDA e modelagem | `src/analise/`, `src/modelagem/`, `notebooks/09` a `19` |
 | Testes | `tests/` (`python -m unittest discover -s tests -v`) |
 | Figuras e tabelas | `outputs/figuras/eda/`, `outputs/figuras/modelagem/`, `outputs/tabelas/` |
-| Backlog | `tickets/` (⚠️ status desatualizados: ver [[Inconsistências e Pendências de Registro]]) |
+| Backlog | `tickets/` (status atualizados em 09/12/2026) |

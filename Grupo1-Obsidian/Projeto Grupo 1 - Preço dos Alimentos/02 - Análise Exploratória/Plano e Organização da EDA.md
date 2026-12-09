@@ -77,7 +77,7 @@ flowchart TD
 ### 🧭 Decisão 41 — Até onde vão as conclusões sobre safras?
 
 - ✅ **Proposta (05/11):** rebaixar "H2 confirmada" e "transmissão comprovada" para **associação exploratória**, auditar o corte de ±50 % e construir a oferta nacional antes do filtro de alvo.
-- ⚠️ **Status:** proposta, com seis decisões D-SAF-01 a D-SAF-06 ainda marcadas como "Proposta, a definir" no documento. O notebook 13 não foi alterado depois disso. Ver [[Revisão Crítica das Safras]] e a pendência P-02.
+- ✅ **Resolução (09/12/2026):** o vídeo final é a fonte oficial. A H2 fica **confirmada na área; não melhora a previsão**, e o texto do notebook 13 foi reescrito para dizer o mesmo (D-SAF-01). As outras D-SAF não foram feitas e não entram no vídeo. Ver [[Revisão Crítica das Safras]].
 
 ---
 

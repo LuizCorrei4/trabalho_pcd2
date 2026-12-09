@@ -277,6 +277,7 @@ O LSPA tem 5 medidas por produto: área plantada, área colhida, produção, ren
 
 - ✅ `safra_producao_t_*`: vazio vira **0** (a UF não planta o produto; zero tonelada é verdade, e a grade do LSPA é completa).
 - ✅ `safra_revisao_pct_*`: **continua vazio** (zero diria "a estimativa não mudou", outra afirmação). Também é vazia em **todo janeiro**, sem mês anterior na mesma safra.
+- ↪️ **Na modelagem (exceção registrada em 09/12/2026, P-03):** a regra vale para a **tabela fato**. A base de modelagem não usa essa coluna; ela recalcula a revisão a partir do total nacional e, ali, janeiro vira **0** ("sem notícia"), porque Ridge e Random Forest não aceitam vazio. Essa é a versão que gerou os resultados do vídeo final. Ver [[Planos de Modelagem]].
 
 ### 🧭 Decisão 24 — O que fazer com os meses em que a UF não era monitorada pela ANA?
 

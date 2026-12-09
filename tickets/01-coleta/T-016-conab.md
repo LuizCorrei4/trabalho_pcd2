@@ -8,7 +8,9 @@
 | **Depende de** | T-002 |
 | **Bloqueia** | — |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Fora do escopo final |
+
+> **Atualização de status (09/12/2026):** explorado no notebook 00 e descartado; a safra veio do LSPA/PAM (T-012).
 
 ## Contexto
 A CONAB tem o que o IBGE não tem: **estoques públicos** e **custo de produção**. Estoque é a variável que explica por que uma quebra de safra às vezes não vira alta de preço — tem amortecedor. É conceitualmente ótima.

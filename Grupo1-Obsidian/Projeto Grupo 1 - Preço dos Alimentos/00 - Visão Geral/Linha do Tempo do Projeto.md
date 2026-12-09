@@ -5,7 +5,7 @@
 **Quem é quem nos commits:** `LuizCorrei4` e `Luiz G C dos Santos` = Luiz · `Arthur` = Arthur Araujo · `Arthurfillie` = Arthur Fillietaz · `anapbatista` e `Ana Paula de Abreu Batista` = Ana · `Italo Carlos` = Italo.
 
 > [!warning] Datas das apresentações
-> O repositório não registra em que dia aconteceram a 1ª, a 2ª e a 3ª apresentações. As datas abaixo são as dos **commits** do material. Ver pendência P-08.
+> O repositório não registra em que dia aconteceram a 1ª, a 2ª e a 3ª apresentações. As datas abaixo são as dos **commits** do material; o grupo decidiu não registrar as datas reais (P-08, 09/12/2026).
 
 ---
 

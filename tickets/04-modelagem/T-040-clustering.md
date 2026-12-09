@@ -8,7 +8,9 @@
 | **Depende de** | T-024 |
 | **Bloqueia** | T-050 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Repriorizado |
+
+> **Atualização de status (09/12/2026):** nenhuma clusterização foi feita; o efeito regional foi tratado na EDA (notebooks 09 e 14) e na modelagem por UF (notebook 17).
 
 ## Contexto
 Cumpre a parte "não supervisionado" do requisito e responde uma pergunta que a regressão não responde: **quais capitais se comportam como um mesmo mercado?**

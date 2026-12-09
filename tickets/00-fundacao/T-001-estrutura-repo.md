@@ -8,7 +8,9 @@
 | **Depende de** | — |
 | **Bloqueia** | T-002, T-010, T-013 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** estrutura `src/`, `data/`, `notebooks/`, `docs/` com ambiente em `environment.yml` e `requirements.txt`.
 
 ## Contexto
 Nada começa antes de existir um lugar previsível para colocar os arquivos. A regra que sustenta a reprodutibilidade do projeto é: **`data/raw/` é imutável** — nenhum CSV é editado à mão, todo tratamento é script.

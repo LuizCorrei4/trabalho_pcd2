@@ -8,7 +8,9 @@
 | **Depende de** | T-002 |
 | **Bloqueia** | T-024 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** chaves `sigla_uf` × `ano_mes` padronizadas na junção (notebooks 06 a 08).
 
 ## Contexto
 Cada coletor produz `ano_mes` de um jeito: string `"2020-01"`, `Timestamp`, `Period`, int `202001`. Um join entre tipos diferentes não falha — ele simplesmente não casa nada e devolve tudo `NaN`. Este ticket define o contrato único e o calendário completo que serve de espinha dorsal da junção.

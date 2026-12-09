@@ -94,7 +94,7 @@ Decisões 35 a 41 em [[Plano e Organização da EDA]].
 |Dólar como lag único|macro|❌|o pico mudou de `t−7` (até 2022) para `t−4` (2023-26); usar janela `t−4` a `t−8`|Dec. 40|
 |`ipca_var_alimentacao_relativa` como alvo regional|camada regional|❌|cria artefato com combustíveis; usar alvo − média das UFs no mês|Dec. 40|
 |Índice mensal de veranico da fato|veranico|🟡|zera na virada do mês e perde 31 % dos veranicos > 15 dias; refazer no dado diário (pendente)|nb 11|
-|Declarar a H2 "confirmada"|safras|🔁|correlação em nível vem da tendência (+0,19 e +0,17 em diferenças); rebaixada para descritiva na revisão de 05/11|Dec. 41|
+|Declarar a H2 "confirmada categoricamente"|safras|🔁|correlação em nível vem da tendência (+0,19 e +0,17 em diferenças) e o preço do feijão não foi testado; trocado em 09/12 por "confirmada na área; não melhora a previsão", como no vídeo final|Dec. 41|
 
 ## 6. Modelagem
 

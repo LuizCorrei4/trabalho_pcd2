@@ -1,6 +1,9 @@
 # 🕒 Linha do Tempo das Decisões do Projeto
 
 > Cronologia horizontal das decisões tomadas entre **06/08/2026** e **17/09/2026**.
+> 
+> ⚠️ **Numeração (nota de 09/12/2026):** os códigos D1 a D25 são locais a este documento, que cobre só até 17/09. A numeração oficial do projeto é a do Obsidian (Decisões 1 a 54, de agosto a dezembro), em `Grupo1-Obsidian/.../00 - Visão Geral/Decisões e Justificativas do Projeto.md` e nas notas ligadas a ela.
+>
 > A **linha central** é o caminho efetivamente seguido; a **faixa superior** traz as opções que
 > foram avaliadas e **descartadas** em cada ponto; a **faixa inferior**, o que ficou para depois.
 >

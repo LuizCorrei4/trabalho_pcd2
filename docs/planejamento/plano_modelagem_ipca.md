@@ -1,7 +1,12 @@
 # Plano de Modelagem: prever o IPCA com os dados do projeto
 
 **Disciplina:** SSC0957 — Prática em Ciência de Dados II (Prof. Alexandre Delbem — USP), etapa 3: *modelos sobre dados representativos para um propósito*
-**Data:** 01/12/2026 · **Status:** proposta; três decisões do grupo em aberto (seção 10)
+**Data:** 01/12/2026 · **Status:** ~~proposta; três decisões do grupo em aberto (seção 10)~~ **substituído** pelo [plano v2](plano_modelagem_alimentacao.md) (03/12/2026)
+
+> [!WARNING]
+> **Plano substituído (decisão do grupo registrada em 09/12/2026).** A versão final da modelagem é a que foi levada ao vídeo final: o [plano v2](plano_modelagem_alimentacao.md), com alvo **IPCA Alimentação e bebidas**, executado nos notebooks 15 a 19. Este plano (alvo IPCA geral) não foi executado; as três decisões da seção 10 ficam encerradas pelo v2. O documento fica como registro histórico.
+>
+> **Numeração das decisões:** a numeração oficial do projeto é a do Obsidian (Decisões 1 a 54). As D26 a D33 deste documento são locais; a correspondência com a numeração oficial está na nota `03 - Modelagem/Planos de Modelagem` do Obsidian.
 **Continua:** [`plano_execucao_eda_grupo.md`](plano_execucao_eda_grupo.md) · **Atualiza:** [T-041](../../tickets/04-modelagem/T-041-supervisionado.md) (escrito para o DIEESE) e [T-042](../../tickets/04-modelagem/T-042-shap.md)
 
 > **De onde vêm os números.** Todos saem de

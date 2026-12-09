@@ -8,7 +8,9 @@
 | **Depende de** | T-024 |
 | **Bloqueia** | — |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito de outra forma |
+
+> **Atualização de status (09/12/2026):** sem `00_qualidade.ipynb`: a auditoria de nulos e cobertura está nos notebooks 08 (junção) e 09 (EDA da fato).
 
 ## Contexto
 Antes de rodar qualquer modelo, é preciso saber onde a base é frágil. Este relatório evita a pior situação possível numa apresentação: descobrir na hora da pergunta do professor que uma UF inteira estava com clima imputado, ou que 30% de uma coluna é nulo.

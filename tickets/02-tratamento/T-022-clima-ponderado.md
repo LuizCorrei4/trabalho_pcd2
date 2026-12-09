@@ -8,7 +8,9 @@
 | **Depende de** | T-012, T-021 |
 | **Bloqueia** | T-023 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Repriorizado |
+
+> **Atualização de status (09/12/2026):** o notebook 11 mostrou por que importa (clima medido a ~230 km da capital); fica como próximo passo no vídeo final.
 
 ## Contexto
 **Este é o ticket que separa um trabalho mediano de um bom trabalho.**

@@ -8,7 +8,9 @@
 | **Depende de** | T-024 |
 | **Bloqueia** | T-041, T-050 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** correlação cruzada com placebo, n efetivo e FDR no notebook 14.
 
 ## Contexto
 O enunciado do trabalho pede explicitamente **"entender a correlação entre os dados"**. Este ticket é a resposta direta a esse requisito — e não é só uma matriz de correlação: o resultado mais interessante aqui é *em qual defasagem* o clima se conecta ao preço.

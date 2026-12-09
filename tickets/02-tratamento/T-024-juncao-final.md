@@ -8,7 +8,9 @@
 | **Depende de** | T-011, T-013, T-020, T-023 |
 | **Bloqueia** | T-025, T-030, T-031, T-040, T-041 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** tabela `fato_alimentos_combustiveis_uf_mes` (2.088 × 108), notebooks 06 a 08.
 
 ## Contexto
 O ticket que cumpre o requisito central do trabalho: **unir 3+ fontes por uma variável comum**. Aqui as tabelas de `interim/` viram a tabela analítica única. Depois daqui, nenhum notebook deve ler `interim/` — todos leem só este arquivo.

@@ -8,7 +8,9 @@
 | **Depende de** | T-021, T-022 |
 | **Bloqueia** | T-024, T-041 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito de outra forma |
+
+> **Atualização de status (09/12/2026):** as defasagens foram construídas na base de modelagem (`src/modelagem/base_alimentacao.py`, notebook 15), com o atraso de publicação de cada fonte, e não na tabela fato.
 
 ## Contexto
 Uma seca em novembro não mexe no preço em novembro. Ela quebra a safra que seria colhida em março e o preço reage entre abril e agosto. **Nenhuma variável climática pode entrar no modelo de forma contemporânea** — se entrar, o modelo não encontra nada e a conclusão do trabalho vira "clima não afeta preço", que é falso e é só um erro de especificação.

@@ -5,7 +5,7 @@
 Esta nota continua a numeração de [[Passo a Passo das Decisões]] e [[Plano e Organização da EDA]] com as decisões da modelagem (42 a 54).
 
 > [!note] Duas numerações de decisões no repositório
-> O plano v1 numera as suas decisões como **D26 a D33**, continuando `docs/planejamento/linha_do_tempo_decisoes.md` (D1 a D25). Este cofre usa outra sequência (1 a 34 na junção). A correspondência está na seção 4. Ver P-04 em [[Inconsistências e Pendências de Registro]].
+> O plano v1 numera as suas decisões como **D26 a D33**, continuando `docs/planejamento/linha_do_tempo_decisoes.md` (D1 a D25). **A numeração oficial é a deste cofre (Decisões 1 a 54)**, decidida pelo grupo em 09/12/2026 (P-04); as D1 a D33 dos documentos são locais, e a correspondência está na seção 4.
 
 ---
 
@@ -14,7 +14,7 @@ Esta nota continua a numeração de [[Passo a Passo das Decisões]] e [[Plano e 
 | | Plano v1 (`plano_modelagem_ipca.md`) | **Plano v2 (`plano_modelagem_alimentacao.md`)** |
 |---|---|---|
 | Data / autor | 01/12, Arthur Fillietaz | 03/12, Arthur Araujo |
-| Status no arquivo | "proposta; três decisões do grupo em aberto" | "executado em 03/12/2026 (notebooks 15 a 19)" |
+| Status no arquivo | **substituído pelo v2** (aviso acrescentado em 09/12/2026) | "executado em 03/12/2026 (notebooks 15 a 19)": **versão final** |
 | Alvo | variação mensal do **IPCA geral**, Brasil + 16 UFs | **Alimentação e bebidas**, o mesmo alvo da EDA |
 | Dados | exigia coleta nova (ANP semanal oficial, IPCA recoletado, BCB desde 2006) | **só o que já estava em disco** |
 | Motor do resultado | a gasolina da ANP (correlação de 0,955 com o componente do IPCA) | inércia da comida + IGP-M do mês |
@@ -40,7 +40,7 @@ O v2 aproveita o protocolo do v1 (origem móvel, régua dupla, contrato de infor
 - 🔀 **Opções:** IPCA geral, com alimentação como segundo placar (v1) · **Alimentação e bebidas** (v2).
 - ✅ **Escolha:** Alimentação e bebidas, no Brasil, nas 16 UFs e nos itens.
 - 💡 **Por quê:** é a pergunta do projeto (Proposta, 1ª e 2ª apresentações); cabe no prazo sem coleta nova; e no IPCA geral o ganho viria quase todo da gasolina da ANP, que mede o mesmo preço que o IBGE: um nowcast legítimo, mas que não responde "o que move". **Custo aceito:** a comida é menos previsível (R² ~0,3 contra ~0,5).
-- ⚠️ O v1 continua no repositório com o status "proposta" e a sua D26 ("alvo = IPCA geral"). Ver P-04.
+- ✅ **Versão final = v2**, a que foi levada ao vídeo final (decisão do grupo, 09/12/2026). O v1 continua no repositório como registro histórico, com um aviso de "substituído" no topo; as três decisões em aberto da sua seção 10 ficam encerradas pelo v2.
 
 ### 🧭 Decisão 43 — Como medir a importância de um fator?
 
@@ -151,7 +151,7 @@ O v2 aproveita o protocolo do v1 (origem móvel, régua dupla, contrato de infor
 | F5 | 19 | ablação por bloco, permutação no Random Forest |
 | F6 | 19, seção 6 | conferência final; roteiro da 3ª apresentação |
 
-**Divisão sugerida no plano v2** (cada um continuando a sua frente da EDA): Italo (régua, significância, bloco macro) · Arthur Araujo (base, combustível, UFs) · Arthur Fillietaz (clima, seca, perecíveis por UF) · Luiz (safra, arroz, polo) · Ana (itens, casos especiais). F5 e F6 de todos. Todo o material entrou num único commit de Arthur Araujo (03/12); quem fez cada parte não está registrado (P-08).
+**Divisão sugerida no plano v2** (cada um continuando a sua frente da EDA): Italo (régua, significância, bloco macro) · Arthur Araujo (base, combustível, UFs) · Arthur Fillietaz (clima, seca, perecíveis por UF) · Luiz (safra, arroz, polo) · Ana (itens, casos especiais). F5 e F6 de todos. Todo o material entrou num único commit de Arthur Araujo (03/12); a modelagem é registrada como trabalho do grupo (P-08).
 
 ---
 

@@ -8,7 +8,9 @@
 | **Depende de** | T-014 |
 | **Bloqueia** | T-022, T-023 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** agregação estação → dia → UF × mês em `src/coleta/inmet/`; ver notebook 04 e 08.
 
 ## Contexto
 O INMET entrega ~400 estações × ~4.000 dias. O alvo é 27 UFs × 138 meses. Esta redução de escala é onde se decide se a feature climática vai ter sinal ou virar ruído — e é onde os índices de extremo (que são o que realmente afeta safra) precisam ser calculados, porque **depois da agregação mensal eles são impossíveis de recuperar**.

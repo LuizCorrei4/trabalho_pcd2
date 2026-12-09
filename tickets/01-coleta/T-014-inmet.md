@@ -8,7 +8,9 @@
 | **Depende de** | T-002 |
 | **Bloqueia** | T-021 |
 | **Responsável** | Arthur |
-| **Status** | 🔄 Em andamento |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** `src/coleta/inmet/`; correção dos dias duplicados de 2026 em 28/10 (commit `dae808f`, documentada no notebook 11).
 
 ## Contexto
 Fonte primária de clima. O volume é grande (dado horário de centenas de estações) e a qualidade é irregular — estações abrem, fecham e falham. Este ticket só **baixa e consolida em dado diário por estação**; a agregação para UF×mês é o T-021.

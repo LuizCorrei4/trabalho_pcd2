@@ -8,7 +8,9 @@
 | **Depende de** | T-002 |
 | **Bloqueia** | — |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito |
+
+> **Atualização de status (09/12/2026):** `src/coleta/sidra_ipca/`; IPCA por item na tabela fato e no notebook 10.
 
 ## Contexto
 O DIEESE fechou o acesso público aos preços por produto individual em 2018 (ver T-011). Isso limita o alvo ao valor agregado da cesta e impede responder "o clima afeta mais o arroz ou o tomate?".

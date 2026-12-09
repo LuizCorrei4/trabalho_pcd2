@@ -8,7 +8,7 @@
 Esta nota registra as principais decisões tomadas ao longo do desenvolvimento do projeto e as justificativas para cada uma delas. O objetivo é manter um histórico das escolhas metodológicas, facilitando a compreensão, reprodução e apresentação do projeto.
 
 > [!info] Status atual (09/12/2026) **Concluído:** planejamento, coleta das 6 fontes, junção em uma tabela única (`UF × mês`), análise exploratória (notebooks 09 a 14), modelagem (notebooks 15 a 19), 3ª apresentação e vídeo final.
-> **Em aberto:** clima ponderado pela produção (T-022), as decisões D-SAF da revisão das safras e as pendências de [[Inconsistências e Pendências de Registro]].
+> **Próximo passo principal:** clima ponderado pela produção (T-022, repriorizado). As 12 inconsistências de registro foram resolvidas com o grupo em 09/12/2026: [[Inconsistências e Pendências de Registro]].
 > Detalhe das fontes: [[Resumo]] · junção: [[Integração das Bases]] · EDA: [[Achados da EDA por Notebook]] · modelagem: [[Resultados da Modelagem]] · cronologia: [[Linha do Tempo do Projeto]].
 
 ---
@@ -48,9 +48,13 @@ A partir dessa pergunta, buscamos investigar principalmente a contribuição de:
 
 ---
 
-## 2. Hipóteses iniciais
+## 2. Hipóteses do projeto
 
-Antes da análise dos dados, estabelecemos algumas hipóteses que serão investigadas ao longo do projeto.
+> [!important] Hipóteses oficiais (decisão do grupo, 09/12/2026, P-01)
+> As cinco hipóteses abaixo (H1 a H5) são as **hipóteses oficiais** do projeto. Estão nesta nota desde a criação do cofre (20/08/2026, commit `5f877bb`) e guiaram a junção, a EDA, a modelagem, a 3ª apresentação e o vídeo final.
+> As hipóteses H1 a H4 de `docs/planejamento/Proposta.md` foram escritas na fase de proposta e **não guiaram o projeto**. Só aparecem nos notebooks 12 e 13, que testaram duas delas; lá, e em qualquer outro lugar, devem ser citadas como "H1 da Proposta", "H2 da Proposta" etc. A Proposta e os títulos dos notebooks 12 e 13 receberam um aviso explicando isso.
+
+Antes da análise dos dados, estabelecemos as hipóteses abaixo, investigadas ao longo do projeto.
 
 | Hipótese                   | Enunciado                                                                                                                               | Fonte(s) que a sustentam na tabela |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
@@ -64,7 +68,7 @@ Antes da análise dos dados, estabelecemos algumas hipóteses que serão investi
 
 ### Correspondência com as hipóteses da Proposta
 
-A Proposta original (`docs/planejamento/Proposta.md`) formulou quatro hipóteses mais específicas, numeradas de outro jeito. Os notebooks 12, 13 e 14 usam a numeração da Proposta; o notebook 19, a 3ª apresentação e o vídeo final usam a desta nota. Ver P-01 em [[Inconsistências e Pendências de Registro]].
+A Proposta original formulou quatro hipóteses mais específicas, com outra numeração. Elas não são as hipóteses do projeto, mas os notebooks 12, 13 e 14 testaram algumas delas; a tabela abaixo diz a qual hipótese oficial cada uma corresponde.
 
 | Proposta | Enunciado | Corresponde a | Testada em |
 |---|---|---|---|
@@ -280,8 +284,8 @@ As decisões numeradas continuam em [[Plano e Organização da EDA]] (35 a 41) e
 |Itens no Brasil|item agregado pelo peso do item em cada UF|nb 15|
 |INMET|dias repetidos entre CSVs do mesmo ZIP descartados, mantendo o arquivo mais recente (correção de 28/10)|nb 11, P-06|
 
-> [!warning] Exceções ainda não conciliadas
-> A revisão de safra de janeiro virou 0 e os infinitos viraram ±50 na base de modelagem (P-03). A auditoria de novembro encontrou 6 revisões infinitas e 114 fora de ±50 % antes do corte (ver [[Revisão Crítica das Safras]]).
+> [!note] Exceção registrada (P-03, resolvida em 09/12/2026)
+> Na base de modelagem, a revisão de safra **nacional** de janeiro vira **0** ("sem notícia") e o corte em ±50 % é o mesmo da junção. Na tabela fato, janeiro continua vazio (Decisão 23). A regra diferente vale só para a modelagem, porque os modelos não aceitam vazio. Por decisão do grupo, fica a versão que gerou os resultados do vídeo final; o efeito é desprezível (bloco safra +0,001 p.p. na ablação). A auditoria de novembro encontrou 6 revisões infinitas e 114 fora de ±50 % antes do corte (ver [[Revisão Crítica das Safras]]).
 
 **Ainda não feito:** clima ponderado pela produção (T-022); tratamento dos buracos do INMET (2021-2022 e Roraima) por imputação ou NASA POWER; veranico refeito no dado diário sem corte na virada do mês.
 
@@ -324,7 +328,7 @@ Resumo; detalhes em [[Planos de Modelagem]] e [[Resultados da Modelagem]].
 |Hipótese (cofre)|Hipótese da Proposta|EDA|Modelagem|Veredito|
 |---|---|---|---|---|
 |**H1 Clima**|(H3 e H4 da Proposta tocam o clima)|chuva × preço era calendário (+0,23 → 0,00); \|ρ\| < 0,09 em 0 a 12 meses; exceção: hortaliças +0,09 em `t−1`|sem o bloco clima, o erro sobe +0,004 p.p. (IC inclui zero); hortaliças 0,3 %|**não se sustenta como fator de previsão**|
-|**H2 Produção agrícola**|H2: paradoxo da safra recorde|safra local ≈ 0; arroz do RS → capitais −0,08 a −0,16; área de soja +57,9 % e feijão −19,6 % (2014-2025), mas a associação some em primeiras diferenças|revisão de safra +0,001 p.p. na ablação; 10 % da importância no Random Forest|**tendência de área confirmada (descritiva); mecanismo e efeito no preço não demonstrados; sem ganho de previsão** ⚠️ P-02|
+|**H2 Produção agrícola**|H2: paradoxo da safra recorde|safra local ≈ 0; arroz do RS → capitais −0,08 a −0,16; área de soja +57,9 % e feijão −19,6 % (2014-2025), mas a associação some em primeiras diferenças|revisão de safra +0,001 p.p. na ablação; 10 % da importância no Random Forest|**confirmada na área; não melhora a previsão** (veredito do vídeo final). A H2 da Proposta falava do preço do feijão, que não foi testado|
 |**H3 Logística**|H1: diesel > 50 % da variância nos estados remotos|R² de 7 % (PE) a 30 % (AC), média 17 %; remotos = Centro-Sul; sem histerese diesel → comida (p = 0,41)|combustível piora o modelo nacional (40 % na validação) e tem importância zero na permutação|**rejeitada**|
 |**H4 Macroeconomia**|—|IGP-M r = +0,52 (mês); dólar r = +0,35 (`t−7`); Selic com causalidade invertida|maior ganho pontual (12,5 %), em todas as regiões; IC 90 % de −0,038 a 0,195; 30 % da importância no Random Forest|**apoiada** (associação robusta na EDA; na previsão, ganho grande mas incerto)|
 |**H5 Efeito regional**|—|73 % do alvo é o mês; nenhum driver local na camada regional|o atacado ajuda mais no Norte (16,0 %) que no Sudeste (7,9 %); a diferença entre UFs no mesmo mês não é previsível|**apoio parcial**|
@@ -335,11 +339,12 @@ Resumo; detalhes em [[Planos de Modelagem]] e [[Resultados da Modelagem]].
 
 - **H4 Macroeconomia** (com a ressalva de que o IGP-M inclui preços agrícolas no atacado: é em parte o mesmo fenômeno medido um elo antes na cadeia).
 - **H5 Efeito regional**, em parte: o mesmo choque pesa mais no Norte (Lei de Engel e ganho maior do atacado).
+- **H2 Produção agrícola**, só na área: soja e milho ganharam área enquanto arroz e feijão perderam (2014-2025).
 
 ### Hipóteses não confirmadas
 
 - **H1 Clima** e **H3 Logística** (H1 da Proposta), como fatores de previsão do grupo Alimentação.
-- **H2**, na parte que liga a safra ao preço.
+- **H2**, na parte que liga a safra ao preço: a safra não melhora a previsão (+0,001 p.p. na ablação).
 
 ### Resultados inesperados
 
@@ -376,7 +381,7 @@ Resumo; detalhes em [[Planos de Modelagem]] e [[Resultados da Modelagem]].
 |Choques de oferta repentinos|imprevisíveis com dados mensais (greve de 2018, carne em 2019)|—|
 |Teste não é virgem|a EDA olhou até 2026-06|blocos declarados antes; tentativas contadas|
 |Causalidade|tudo é associação ou ganho de previsão|linguagem "associado a" em todos os notebooks|
-|Dados fora do Git|cada integrante gera a sua tabela; números podem diferir entre coletas|ver P-06|
+|Dados fora do Git|cada integrante gera a sua tabela; números podem diferir entre coletas (hashes da cópia de referência em P-06)|ver P-06|
 
 ---
 
@@ -389,6 +394,6 @@ Lista do vídeo final (parte 4) e das pendências do repositório:
 3. **Série semanal oficial da ANP**, no lugar do CSV fixo.
 4. **Veranico refeito no dado diário**, sem cortar na virada do mês.
 5. **Modelar por item com o polo produtor certo** (arroz ← RS; soja/milho ← MT).
-6. **Executar ou encerrar as decisões D-SAF-01 a 06** da [[Revisão Crítica das Safras]].
-7. **Corrigir o coletor do IPCA** para nunca reaproveitar um trimestre que ainda não tinha fechado (P-12).
-8. **Atualizar os tickets** (P-05) e resolver as demais pendências de [[Inconsistências e Pendências de Registro]].
+6. **H2 por mecanismos e auditoria do corte de ±50 %** (D-SAF-02 a 06 da [[Revisão Crítica das Safras]], registradas como não feitas).
+7. **Coletor do IPCA:** hoje é limitação conhecida (usar `--force` em trimestres em curso, P-12); a correção no código fica como melhoria.
+8. ~~Atualizar os tickets e resolver as pendências de registro~~ feito em 09/12/2026 ([[Inconsistências e Pendências de Registro]]).

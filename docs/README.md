@@ -1,6 +1,6 @@
 # 📚 Central de Documentação do Projeto — SSC0957 (2026)
 
-**Projeto:** Crises Climáticas e Alimentares no Cenário Brasileiro  
+**Projeto:** O que realmente move o preço da comida no Brasil?  
 **Disciplina:** SSC0957 — Prática em Ciência de Dados II (ICMC-USP)  
 **Professor:** Alexandre Delbem  
 **Tabela Final Entregue:** [`data/processed/fato_alimentos_combustiveis_uf_mes.parquet`](../data/processed/fato_alimentos_combustiveis_uf_mes.parquet) (2.088 linhas × 108 colunas)

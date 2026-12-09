@@ -111,8 +111,8 @@ O T-030 foi escrito para a cesta do DIEESE (R$). Com o alvo em variação %, "no
 | "Efeito tesoura" (área 2014 → 2025) | soja +57,9 %, milho +44,2 %, feijão −19,6 %, arroz −25,5 %; produção: soja +92 %, milho +80 %, arroz +4 %, feijão −6 %. Spearman área soja × feijão −0,881, soja × arroz −0,832; Mann-Whitney antes × depois de 2019: p = 0,0013 |
 | MT fora do alvo | MT = 29,3 % da soja e 38,6 % do milho do Brasil (2023) |
 
-> [!warning] O notebook diz "H2 confirmada categoricamente"
-> A [[Revisão Crítica das Safras]] (05/11) mostrou que: (i) em primeiras diferenças, as correlações viram **+0,19** e **+0,17** (a correlação em nível vem da tendência); (ii) o Mann-Whitney supõe amostras independentes, e não identifica ruptura; (iii) a H2 da Proposta fala do **preço** do feijão, que não foi analisado (o feijão nem está entre os itens da fato); (iv) a produção de arroz **cresceu** com menos área. O vídeo final já traz a ressalva ("o que se confirmou foi a perda de área de arroz e feijão"), mas o texto do notebook não foi revisto. Pendência P-02.
+> [!check] Texto revisto em 09/12/2026 (P-02 resolvida)
+> O notebook dizia "H2 confirmada categoricamente". As conclusões foram reescritas para coincidir com o vídeo final: **H2 confirmada na área; não melhora a previsão**; o sinal do polo produtor tem o sentido esperado, mas é pequeno. A [[Revisão Crítica das Safras]] (05/11) já tinha mostrado que: (i) em primeiras diferenças, as correlações viram **+0,19** e **+0,17** (a correlação em nível vem da tendência); (ii) o Mann-Whitney supõe amostras independentes, e não identifica ruptura; (iii) a H2 da Proposta fala do **preço** do feijão, que não foi analisado (o feijão nem está entre os itens da fato); (iv) a produção de arroz **cresceu** com menos área. O vídeo final traz a ressalva ("o que se confirmou foi a perda de área de arroz e feijão"), e agora o notebook também. Os números da tabela acima não mudaram.
 
 ---
 

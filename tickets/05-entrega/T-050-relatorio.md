@@ -8,7 +8,9 @@
 | **Depende de** | T-025, T-030, T-031, T-040, T-042 |
 | **Bloqueia** | T-051 |
 | **Responsável** | grupo todo |
-| **Status** | 🔲 A fazer |
+| **Status** | 🔁 Substituído pelo vídeo final |
+
+> **Atualização de status (09/12/2026):** não houve relatório escrito; a entrega final foi o vídeo (PDFs em `temp/video_final/`).
 
 ## Contexto
 O documento que o professor vai ler. Boa parte do conteúdo já foi escrita ao longo dos tickets anteriores (seção de limitações no T-025, interpretações no T-031 e T-042) — este ticket costura tudo numa narrativa e preenche as lacunas.

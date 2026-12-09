@@ -8,7 +8,9 @@
 | **Depende de** | T-041 |
 | **Bloqueia** | T-050 |
 | **Responsável** | — |
-| **Status** | 🔲 A fazer |
+| **Status** | ✅ Feito de outra forma |
+
+> **Atualização de status (09/12/2026):** SHAP trocado por importância por permutação por família (notebook 19), sem dependência nova.
 
 ## Contexto
 A pergunta de pesquisa não é "qual o RMSE" — é **"quanto do preço da cesta é explicado por clima"**. Sem interpretação, o modelo responde a pergunta errada.

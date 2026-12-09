@@ -155,7 +155,7 @@ flowchart LR
 
 **Origem móvel:** para cada mês de avaliação, o modelo é reestimado só com o passado. Nunca `train_test_split`, K-fold aleatório ou divisão por UF.
 
-> **Por que isso decide o resultado.** O mesmo Random Forest, com as mesmas colunas, dá R² **0,61** com K-fold aleatório e **0,03** separando no tempo. As colunas nacionais funcionam como a "impressão digital" do mês: no split errado, a árvore copia a resposta das outras UFs daquele mesmo mês.
+> **Por que isso decide o resultado.** O mesmo Random Forest, com as mesmas colunas, dá R² **0,61** com K-fold aleatório e **0,08** separando no tempo (número do notebook 16; corrigido em 09/12/2026, antes dizia 0,03). As colunas nacionais funcionam como a "impressão digital" do mês: no split errado, a árvore copia a resposta das outras UFs daquele mesmo mês.
 
 | Janela | Meses | Uso |
 |---|---|---|
